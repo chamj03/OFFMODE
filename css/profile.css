@@ -1,0 +1,997 @@
+/* =====================================
+   OFFMODE — PROFILE SYSTEM
+===================================== */
+
+
+/* =====================================
+   01. BOARD AUTHOR BUTTON
+===================================== */
+
+.profile-author-btn {
+    display: inline-block;
+    position: relative;
+    margin: 0;
+    padding: 2px 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.profile-author-btn::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: currentColor;
+    transition: width 0.25s ease;
+}
+
+.profile-author-btn:hover {
+    color: #ffffff;
+}
+
+.profile-author-btn:hover::after {
+    width: 100%;
+}
+
+.profile-author-btn:focus {
+    outline: 1px solid #888888;
+    outline-offset: 4px;
+}
+
+.board-table .profile-author-btn {
+    max-width: 100%;
+    word-break: break-word;
+}
+
+#detailWriter .profile-author-btn {
+    font-size: inherit;
+    color: inherit;
+}
+
+
+/* =====================================
+   02. MY PAGE AVATAR AREA
+===================================== */
+
+#mypageModal .mypage-avatar-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 0 auto 28px;
+    padding: 10px 0 0;
+}
+
+#mypageModal .mypage-avatar-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 132px;
+    height: 132px;
+    padding: 5px;
+    border: 1px solid #555555;
+    border-radius: 50%;
+    background: #0a0a0a;
+    overflow: hidden;
+    transition: border-color 0.3s ease;
+}
+
+#mypageModal .mypage-avatar-wrap:hover {
+    border-color: #ffffff;
+}
+
+
+/* =====================================
+   03. MY PAGE PROFILE IMAGE
+===================================== */
+
+#mypageModal .mypage-avatar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    background: #181818;
+    transition: transform 0.35s ease;
+}
+
+#mypageModal .mypage-avatar-wrap:hover
+.mypage-avatar {
+    transform: scale(1.06);
+}
+
+
+/* =====================================
+   04. DEFAULT PROFILE IMAGE
+===================================== */
+
+#mypageModal .mypage-default-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #1b1b1b;
+    color: #777777;
+    overflow: hidden;
+}
+
+#mypageModal .mypage-default-avatar svg {
+    display: block;
+    width: 72%;
+    height: 72%;
+}
+
+
+/* =====================================
+   05. AVATAR ACTION BUTTONS
+===================================== */
+
+#mypageModal .mypage-avatar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+#mypageModal .avatar-upload-btn,
+#mypageModal .avatar-delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 11px 18px;
+    border: 1px solid #555555;
+    border-radius: 0;
+    background: transparent;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.4;
+    cursor: pointer;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+/* =====================================
+   06. UPLOAD BUTTON
+===================================== */
+
+#mypageModal .avatar-upload-btn {
+    color: #ffffff;
+}
+
+#mypageModal .avatar-upload-btn:hover {
+    border-color: #ffffff;
+    background: #ffffff;
+    color: #050505;
+}
+
+#mypageModal .avatar-upload-btn:active {
+    background: #cccccc;
+    border-color: #cccccc;
+}
+
+#mypageModal .avatar-upload-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* =====================================
+   07. DELETE BUTTON
+===================================== */
+
+#mypageModal .avatar-delete-btn {
+    border-color: #553333;
+    color: #e08383;
+}
+
+#mypageModal .avatar-delete-btn:hover {
+    border-color: #a84444;
+    background: #a84444;
+    color: #ffffff;
+}
+
+#mypageModal .avatar-delete-btn:active {
+    background: #823333;
+    color: #ffffff;
+}
+
+#mypageModal .avatar-delete-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* =====================================
+   08. FILE GUIDE
+===================================== */
+
+#mypageModal .avatar-file-guide {
+    display: block;
+    width: 100%;
+    margin: 5px 0 0;
+    padding: 0;
+    color: #888888;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+/* =====================================
+   09. PUBLIC PROFILE MODAL
+===================================== */
+
+#publicProfileModal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.82);
+    z-index: 3000;
+    overflow-y: auto;
+}
+
+#publicProfileModal.hidden {
+    display: none !important;
+}
+
+
+/* =====================================
+   10. PUBLIC PROFILE BOX
+===================================== */
+
+#publicProfileModal .public-profile-box {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    min-width: 0;
+    max-height: 90vh;
+    margin: auto;
+    padding: 36px 32px 28px;
+    border: 1px solid #444444;
+    border-radius: 0;
+    background: #080808;
+    color: #ffffff;
+    overflow-x: hidden;
+    overflow-y: auto;
+    box-sizing: border-box;
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.5);
+    animation: publicProfileAppear 0.3s ease both;
+}
+
+@keyframes publicProfileAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =====================================
+   11. MODAL CLOSE ICON
+===================================== */
+
+#publicProfileModal .close-btn {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #999999;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+#publicProfileModal .close-btn:hover {
+    color: #ffffff;
+    transform: rotate(90deg);
+}
+
+
+/* =====================================
+   12. PUBLIC PROFILE HEADER
+===================================== */
+
+#publicProfileModal .public-profile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 26px;
+    padding-right: 20px;
+}
+
+#publicProfileModal .public-profile-brand {
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: -0.3px;
+}
+
+#publicProfileModal .public-profile-category {
+    color: #888888;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+
+/* =====================================
+   13. PUBLIC PROFILE TITLE
+===================================== */
+
+#publicProfileModal .public-profile-title {
+    width: 100%;
+    margin: 0 0 28px;
+    padding: 0;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: -1.2px;
+    line-height: 1.15;
+    text-align: center;
+}
+
+
+/* =====================================
+   14. PUBLIC PROFILE CONTENT
+===================================== */
+
+#publicProfileModal .public-profile-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* =====================================
+   15. PUBLIC PROFILE AVATAR
+===================================== */
+
+#publicProfileModal .public-profile-avatar-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 138px;
+    height: 138px;
+    margin: 0 auto 20px;
+    padding: 5px;
+    border: 1px solid #555555;
+    border-radius: 50%;
+    background: #080808;
+    overflow: hidden;
+    transition: border-color 0.3s ease;
+}
+
+#publicProfileModal .public-profile-avatar-wrap:hover {
+    border-color: #ffffff;
+}
+
+#publicProfileModal .public-profile-avatar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    background: #181818;
+    transition: transform 0.35s ease;
+}
+
+#publicProfileModal .public-profile-avatar-wrap:hover
+.public-profile-avatar {
+    transform: scale(1.06);
+}
+
+
+/* =====================================
+   16. PUBLIC DEFAULT AVATAR
+===================================== */
+
+#publicProfileModal .public-profile-default-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #1b1b1b;
+    color: #777777;
+    overflow: hidden;
+}
+
+#publicProfileModal .public-profile-default-avatar svg {
+    display: block;
+    width: 72%;
+    height: 72%;
+}
+
+
+/* =====================================
+   17. PUBLIC PROFILE IDENTITY
+===================================== */
+
+#publicProfileModal .public-profile-identity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 0 0 30px;
+    text-align: center;
+}
+
+
+/* =====================================
+   18. PUBLIC PROFILE NAME
+===================================== */
+
+#publicProfileModal .public-profile-name {
+    max-width: 100%;
+    margin: 0 0 7px;
+    padding: 0;
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+
+/* =====================================
+   19. PUBLIC PROFILE ID
+===================================== */
+
+#publicProfileModal .public-profile-id {
+    max-width: 100%;
+    margin: 0 0 15px;
+    padding: 0;
+    color: #999999;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.6px;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+
+/* =====================================
+   20. MEMBER ROLE
+===================================== */
+
+#publicProfileModal .public-profile-role {
+    display: inline-block;
+    margin: 0;
+    padding: 5px 10px;
+    border: 1px solid #444444;
+    color: #bcbcbc;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+}
+
+
+/* =====================================
+   21. ABOUT ME SECTION
+   LEFT ALIGNMENT
+===================================== */
+
+#publicProfileModal .public-profile-about {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: stretch;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 22px 0;
+    border-top: 1px solid #333333;
+    border-bottom: 1px solid #333333;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+#publicProfileModal .public-profile-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    margin: 0 0 16px;
+    padding: 0;
+    text-align: left;
+}
+
+#publicProfileModal .public-profile-section-number {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    color: #777777;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-align: left;
+}
+
+#publicProfileModal .public-profile-section-header h4 {
+    margin: 0;
+    padding: 0;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-align: left;
+}
+
+
+/* =====================================
+   22. PUBLIC PROFILE BIO
+   LEFT ALIGNMENT
+===================================== */
+
+#publicProfileModal .public-profile-bio {
+    display: block;
+    align-self: stretch;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 48px;
+
+    margin: 0;
+    padding: 0;
+
+    color: #d0d0d0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.9;
+
+    text-align: left;
+    text-indent: 0;
+    direction: ltr;
+
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: break-word;
+
+    box-sizing: border-box;
+}
+
+#publicProfileModal .public-profile-empty {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    color: #777777;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.9;
+
+    text-align: left;
+    text-indent: 0;
+    white-space: normal;
+}
+
+
+/* =====================================
+   23. MEMBER SINCE
+===================================== */
+
+#publicProfileModal .public-profile-since {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+    padding: 18px 0;
+    border-bottom: 1px solid #333333;
+}
+
+#publicProfileModal .public-profile-since span {
+    color: #888888;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+#publicProfileModal .public-profile-since span:last-child {
+    color: #cccccc;
+    letter-spacing: 0.5px;
+}
+
+
+/* =====================================
+   24. PROFILE UNAVAILABLE
+===================================== */
+
+#publicProfileModal .public-profile-unavailable {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 160px;
+    padding: 30px 15px;
+    border-top: 1px solid #333333;
+    border-bottom: 1px solid #333333;
+}
+
+#publicProfileModal .public-profile-unavailable p {
+    margin: 0;
+    color: #888888;
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+
+/* =====================================
+   25. PUBLIC PROFILE FOOTER
+===================================== */
+
+#publicProfileModal .public-profile-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 20px 0;
+}
+
+#publicProfileModal .public-profile-footer span {
+    color: #777777;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+}
+
+#publicProfileModal .public-profile-footer span:last-child {
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+
+/* =====================================
+   26. PUBLIC PROFILE CLOSE BUTTON
+===================================== */
+
+#publicProfileModal .public-profile-close-btn {
+    display: block;
+    width: 100%;
+    min-height: 43px;
+    margin: 0;
+    padding: 13px 18px;
+    border: 1px solid #ffffff;
+    border-radius: 0;
+    background: #ffffff;
+    color: #050505;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-align: center;
+    cursor: pointer;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+#publicProfileModal .public-profile-close-btn:hover {
+    background: transparent;
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+#publicProfileModal .public-profile-close-btn:active {
+    background: #333333;
+    color: #ffffff;
+}
+
+
+/* =====================================
+   27. AVATAR FILE INPUT
+===================================== */
+
+.offmode-avatar-file-input {
+    position: fixed;
+    top: -9999px;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    opacity: 0;
+    overflow: hidden;
+}
+
+
+/* =====================================
+   28. PROFILE UPLOAD STATE
+===================================== */
+
+#mypageModal .avatar-upload-btn.is-uploading {
+    pointer-events: none;
+    opacity: 0.5;
+    cursor: wait;
+}
+
+#mypageModal .avatar-delete-btn.is-uploading {
+    pointer-events: none;
+    opacity: 0.5;
+    cursor: wait;
+}
+
+
+/* =====================================
+   29. PROFILE SCROLLBAR
+===================================== */
+
+#publicProfileModal .public-profile-box::-webkit-scrollbar {
+    width: 4px;
+}
+
+#publicProfileModal .public-profile-box::-webkit-scrollbar-track {
+    background: #111111;
+}
+
+#publicProfileModal .public-profile-box::-webkit-scrollbar-thumb {
+    background: #555555;
+}
+
+#publicProfileModal .public-profile-box::-webkit-scrollbar-thumb:hover {
+    background: #888888;
+}
+
+
+/* =====================================
+   30. TABLET RESPONSIVE
+===================================== */
+
+@media screen and (max-width: 768px) {
+
+    #publicProfileModal {
+        padding: 20px;
+    }
+
+    #publicProfileModal .public-profile-box {
+        max-width: 430px;
+        padding: 32px 26px 24px;
+    }
+
+    #publicProfileModal .public-profile-title {
+        font-size: 27px;
+    }
+
+    #publicProfileModal .public-profile-avatar-wrap {
+        width: 125px;
+        height: 125px;
+    }
+
+    #mypageModal .mypage-avatar-wrap {
+        width: 120px;
+        height: 120px;
+    }
+
+    #publicProfileModal .public-profile-about {
+        align-items: flex-start;
+        text-align: left;
+    }
+
+    #publicProfileModal .public-profile-bio {
+        text-align: left;
+        text-indent: 0;
+    }
+
+}
+
+
+/* =====================================
+   31. MOBILE RESPONSIVE
+===================================== */
+
+@media screen and (max-width: 480px) {
+
+    #publicProfileModal {
+        padding: 12px;
+    }
+
+    #publicProfileModal .public-profile-box {
+        width: 100%;
+        max-width: 100%;
+        max-height: 92vh;
+        padding: 30px 20px 22px;
+    }
+
+    #publicProfileModal .public-profile-header {
+        margin-bottom: 22px;
+    }
+
+    #publicProfileModal .public-profile-brand {
+        font-size: 10px;
+    }
+
+    #publicProfileModal .public-profile-category {
+        font-size: 8px;
+    }
+
+    #publicProfileModal .public-profile-title {
+        margin-bottom: 24px;
+        font-size: 25px;
+    }
+
+    #publicProfileModal .public-profile-avatar-wrap {
+        width: 112px;
+        height: 112px;
+        margin-bottom: 16px;
+    }
+
+    #publicProfileModal .public-profile-name {
+        font-size: 22px;
+    }
+
+    #publicProfileModal .public-profile-id {
+        font-size: 11px;
+    }
+
+    #publicProfileModal .public-profile-identity {
+        margin-bottom: 24px;
+    }
+
+    #publicProfileModal .public-profile-about {
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 18px 0;
+        text-align: left;
+    }
+
+    #publicProfileModal .public-profile-section-header {
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    #publicProfileModal .public-profile-bio {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        font-size: 12px;
+        text-align: left;
+        text-indent: 0;
+    }
+
+    #publicProfileModal .public-profile-empty {
+        text-align: left;
+        text-indent: 0;
+    }
+
+    #publicProfileModal .public-profile-since {
+        padding: 15px 0;
+    }
+
+    #publicProfileModal .public-profile-footer {
+        padding: 16px 0;
+    }
+
+    #mypageModal .mypage-avatar-area {
+        margin-bottom: 24px;
+    }
+
+    #mypageModal .mypage-avatar-wrap {
+        width: 110px;
+        height: 110px;
+    }
+
+    #mypageModal .mypage-avatar-actions {
+        gap: 8px;
+        margin-top: 16px;
+    }
+
+    #mypageModal .avatar-upload-btn,
+    #mypageModal .avatar-delete-btn {
+        min-height: 42px;
+        padding: 10px 13px;
+        font-size: 9px;
+        letter-spacing: 0.5px;
+    }
+
+    #mypageModal .avatar-file-guide {
+        font-size: 8px;
+    }
+
+}
+
+
+/* =====================================
+   32. REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #publicProfileModal .public-profile-box {
+        animation: none;
+    }
+
+    #publicProfileModal *,
+    #mypageModal .mypage-avatar-area *,
+    .profile-author-btn,
+    .profile-author-btn::after {
+        transition: none;
+    }
+
+    #publicProfileModal .public-profile-avatar-wrap:hover
+    .public-profile-avatar,
+    #mypageModal .mypage-avatar-wrap:hover
+    .mypage-avatar,
+    #publicProfileModal .close-btn:hover {
+        transform: none;
+    }
+
+}

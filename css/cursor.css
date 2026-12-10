@@ -1,0 +1,102 @@
+/* =====================================
+   OFFMODE — CHROME ORB CURSOR
+===================================== */
+
+
+/* =====================================
+   01. CURSOR CANVAS
+===================================== */
+
+#offmodeCursorCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    pointer-events: none !important;
+    z-index: 2147483647;
+    display: block;
+}
+
+
+/* =====================================
+   02. CUSTOM CURSOR
+===================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+    html.offmode-cursor-active,
+    html.offmode-cursor-active body,
+    html.offmode-cursor-active body * {
+        cursor: none !important;
+    }
+
+
+    /* =====================================
+       03. TEXT INPUT CURSOR
+    ===================================== */
+
+    html.offmode-cursor-active input:not([type]),
+    html.offmode-cursor-active input[type="text"],
+    html.offmode-cursor-active input[type="password"],
+    html.offmode-cursor-active input[type="email"],
+    html.offmode-cursor-active input[type="search"],
+    html.offmode-cursor-active input[type="number"],
+    html.offmode-cursor-active input[type="url"],
+    html.offmode-cursor-active input[type="tel"],
+    html.offmode-cursor-active textarea,
+    html.offmode-cursor-active [contenteditable="true"],
+    html.offmode-cursor-active [contenteditable="true"] * {
+        cursor: text !important;
+    }
+
+}
+
+
+/* =====================================
+   04. MOBILE / TOUCH DEVICE
+===================================== */
+
+@media (hover: none), (pointer: coarse) {
+
+    #offmodeCursorCanvas {
+        display: none !important;
+    }
+
+}
+
+
+/* =====================================
+   05. REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #offmodeCursorCanvas {
+        display: none !important;
+    }
+
+    html.offmode-cursor-active,
+    html.offmode-cursor-active body,
+    html.offmode-cursor-active body * {
+        cursor: revert !important;
+    }
+
+}
+
+
+/* =====================================
+   06. PRINT
+===================================== */
+
+@media print {
+
+    #offmodeCursorCanvas {
+        display: none !important;
+    }
+
+}

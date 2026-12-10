@@ -1,0 +1,213 @@
+/* =====================================
+   OFFMODE — MEMBER WITHDRAW
+===================================== */
+
+.withdraw-modal-box {
+    width: 100%;
+    max-width: 480px;
+}
+
+.withdraw-notice {
+    margin: 25px 0;
+    padding: 20px;
+    border: 1px solid #333;
+    background: #111;
+}
+
+.withdraw-notice h3 {
+    margin-bottom: 15px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.withdraw-notice p {
+    margin: 8px 0;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #aaa;
+}
+
+
+/* =====================================
+   MY PAGE — WITHDRAW BUTTON
+===================================== */
+
+.withdraw-area {
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid #333;
+}
+
+.withdraw-open-btn {
+    padding: 12px 0;
+    background: transparent;
+    border: none;
+    color: #bb6666;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.withdraw-open-btn:hover {
+    color: #ff7777;
+}
+
+
+/* =====================================
+   WITHDRAW PASSWORD
+===================================== */
+
+#withdrawForm input[type="password"] {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #333;
+    background: #111;
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+}
+
+#withdrawForm input[type="password"]:focus {
+    border-color: #999;
+}
+
+
+/* =====================================
+   CONFIRM CHECKBOX
+===================================== */
+
+#withdrawForm .withdraw-confirm-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 25px 0;
+    color: #aaa;
+    font-size: 12px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+#withdrawForm #withdrawConfirm {
+    appearance: auto;
+    -webkit-appearance: checkbox;
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    margin: 2px 0 0;
+    padding: 0;
+    accent-color: #fff;
+}
+
+
+/* =====================================
+   WITHDRAW SUBMIT BUTTON
+===================================== */
+
+.withdraw-submit-btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #aa4444;
+    background: #aa4444;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.withdraw-submit-btn:hover {
+    background: #cc5555;
+}
+
+
+/* =====================================
+   WITHDRAW CANCEL BUTTON
+===================================== */
+
+.withdraw-cancel-btn {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 15px;
+    background: transparent;
+    border: 1px solid #444;
+    color: #aaa;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.withdraw-cancel-btn:hover {
+    border-color: #fff;
+    color: #fff;
+}
+
+
+/* =====================================
+   CAPS LOCK WARNING
+===================================== */
+
+.caps-lock-warning {
+    display: block;
+    margin: 7px 0 12px;
+    color: #e5b65e;
+    font-size: 11px;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.caps-lock-warning.hidden {
+    display: none !important;
+}
+
+
+/* =====================================
+   MANAGER — WITHDRAWN MEMBER
+===================================== */
+
+.member-withdrawn {
+    color: #dd7777;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.withdrawn-date {
+    display: block;
+    margin-top: 5px;
+    color: #777;
+    font-size: 10px;
+}
+
+.withdrawn-protected {
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+}
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media screen and (max-width: 600px) {
+
+    .withdraw-modal-box {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .withdraw-notice {
+        padding: 15px;
+    }
+
+    .withdraw-notice p {
+        font-size: 11px;
+    }
+
+}
